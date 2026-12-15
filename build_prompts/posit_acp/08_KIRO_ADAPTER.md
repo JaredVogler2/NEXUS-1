@@ -1,0 +1,17 @@
+# Prompt 08 — Kiro ACP provider on Posit Connect
+
+Implement the first real provider adapter using the organization's approved Kiro CLI and approved inference profile. The preflight approval and isolation gates are prerequisites for real sessions. Kiro's current docs describe `kiro-cli acp`, JSON-RPC stdio and harness-specific flags. Do not install or redistribute the CLI without IT/AWS permission. Do not assume GovCloud enables every commercial feature; AWS lists limitations including unavailable Autonomous Agent functionality. The intended use is an interactive, explicitly initiated analytical session.
+
+## Installation and configuration
+
+Use an administrator-provisioned executable and pinned compatible version. Configure only approved launch arguments. A minimal example is `kiro-cli acp`; choose `--agent-engine v3` or another approved compatible harness only after probing. Kiro's `--agent`, `--model` and `--trust-*` flags are V2-specific in current docs; do not combine them with V3. Never use `--trust-all-tools`. Verify the selected version's workspace trust behavior; explicitly configure the minimal reviewed workspace and MCP tools. Do not treat trusted workspace as unrestricted OS access. Prefer registered read-only manufacturing MCP definitions and reviewed NEO-specific steering; operational agent has no broad developer hooks or arbitrary database access.
+
+## Authentication
+
+Record how your organization authenticates (GovCloud IAM Identity Center/external IdP, approved start URL and region). Posit SSO is not Kiro SSO. Verify supported user-delegated or separately authorized headless mode with AWS and IT. Kiro documents interactive CLI login and certain headless API-key use, but headless `chat` auth is not proof that multi-user ACP works. Kiro V3 also documents client-supplied access-token requests with `--auth-method client`; implement only if the installed runtime advertises it and your IAM/security team approves the complete token acquisition and delegation flow. Never scrape a user's token cache, intercept badge/SSO credentials, share one individual's subscription or copy a token from a workstation. If a sanctioned service identity is used, independently enforce viewer data permissions and approved credit attribution. If no supported auth, return `blocked: authentication` and keep UI/fixture testing possible.
+
+## Runtime integration
+
+Use Prompt 07 supervisor. Implement initialization, advertised auth lifecycle, session creation, prompt stream, tool events, cancellation, close, supported config/model selection and reconnect. Integrate the manufacturing MCP using the verified transport. Provider extensions are optional and must be negotiated. Test with synthetic question `Which open jobs on DEMO-101 require a qualification held by fewer than 5 available people?` requiring context/schema discovery and SQL/tool calls. Run at least one novel cross-domain query not pre-scripted. Verify a real tool invocation from Kiro, not merely a mocked transcript.
+
+Acceptance: documented version/harness/auth mode; real ACP `initialize` and session creation in approved environment; successful manufacturing MCP tool call and structured result; permission denial, expired auth, cancellation, viewer isolation and process cleanup tested. Record blocked capabilities separately. No real manufacturing data until security/data owners approve Kiro-specific inference and tools.
