@@ -6,10 +6,12 @@
     "start": "node server.js",
     "test": "node --test",
     "mcp": "node mcp.js",
-    "acp": "node acp.js"
+    "acp": "node acp.js",
+    "interop": "node interop.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
+    "graphql": "16.11.0",
     "zod": "^3.25.0"
   }
 }
